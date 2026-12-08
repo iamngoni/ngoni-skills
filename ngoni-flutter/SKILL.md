@@ -83,8 +83,15 @@ The `dart_code_metrics` section requires a compatible separately configured tool
 
 ## Enforcement with ngoni_lints
 
-The [ngoni_lints](https://github.com/iamngoni/ngoni_lints) analyzer plugin enforces these rules: `one_class_per_file`, `no_private_widgets`, `no_unnecessary_private`, `no_cubit`, `bloc_folder_layout`, `bloc_fields_last`, `no_set_state`, `super_key_last`, `freezed_models`, `repository_returns_either` and `no_service_locator_in_logic`. Its findings appear in `flutter analyze` and the IDE and make the analyzer exit non-zero.
+The [ngoni_lints](https://github.com/iamngoni/ngoni_lints) analyzer plugin enforces these rules: `one_class_per_file`, `no_private_widgets`, `no_unnecessary_private`, `no_cubit`, `bloc_folder_layout`, `bloc_fields_last`, `no_set_state`, `super_key_last`, `freezed_models`, `repository_returns_either` and `no_service_locator_in_logic`. Its findings appear in `flutter analyze` and the IDE and make the analyzer exit non-zero. The same package ships a standalone checker that runs every rule over every file in `lib/`, regardless of `analyzer: exclude:` or the `plugins:` entry:
 
+```sh
+dart run ngoni_lints:check
+```
+
+- Add `ngoni_lints` as a dev dependency (git: `git@github.com:iamngoni/ngoni_lints.git`, ref `main`) so the checker can run.
+- Run `dart run ngoni_lints:check` before declaring any Flutter work done, and include its final summary line in the report. Work is not done until it prints `passed` and exits 0. Never pass `--allow-ignores` unless the user has approved every listed suppression.
+- Do not edit `analysis_options.yaml` excludes, add generated-file headers, or move code out of `lib/` to dodge the checker.
 - Keep the `plugins:` entry from the bundled lint configuration in every project; add it when it is missing (it requires Dart 3.10+ / Flutter 3.38+). Restart the analysis server after changing it.
 - Work is not done while `flutter analyze` reports any `ngoni_lints` finding in changed code. Fix the code; do not suppress, disable or reword around a rule. Use `// ignore: ngoni_lints/<rule>` only when the user approves a specific exception, with a comment explaining why.
 - When touching an existing file with findings, fix the findings in the code you change; do not start an unrequested whole-app cleanup.
@@ -92,7 +99,7 @@ The [ngoni_lints](https://github.com/iamngoni/ngoni_lints) analyzer plugin enfor
 
 ## Dependencies and verification
 
-Runtime packages: `bloc`, `flutter_bloc`, `bloc_concurrency` (event transformers such as `droppable`/`restartable`/`sequential`), `freezed_annotation`, `json_annotation`, `dartz`, `dio`, `get_it`, `injectable`, `flutter_localizations` and `intl` (ARB localisation), plus `relative_scale` when using `RelativeBuilder`/`sx`/`sy`. Development tools: `build_runner`, `freezed`, `json_serializable`, `injectable_generator`, `very_good_analysis`, `bloc_test`, `mocktail` and the Flutter test SDK. Set `generate: true` under `flutter:` in pubspec for localisation.
+Runtime packages: `bloc`, `flutter_bloc`, `bloc_concurrency` (event transformers such as `droppable`/`restartable`/`sequential`), `freezed_annotation`, `json_annotation`, `dartz`, `dio`, `get_it`, `injectable`, `flutter_localizations` and `intl` (ARB localisation), plus `relative_scale` when using `RelativeBuilder`/`sx`/`sy`. Development tools: `ngoni_lints` (git), `build_runner`, `freezed`, `json_serializable`, `injectable_generator`, `very_good_analysis`, `bloc_test`, `mocktail` and the Flutter test SDK. Set `generate: true` under `flutter:` in pubspec for localisation.
 
 Do not pin to old majors. Prefer the latest stable releases that resolve together with the project's Dart/Flutter SDK, and write the syntax those versions expect (for example, current Freezed uses `sealed class` for unions, `abstract class` for single-constructor data classes, and does not accept `final` on constructor parameters). When an upgrade changes generator or lint behaviour, follow the new behaviour and fix the resulting findings instead of holding the version back. Keep an existing project's versions unless upgrading is part of the task. Do not replace Freezed with a handwritten or alternative model framework to avoid generation.
 
@@ -102,4 +109,4 @@ Run code generation when annotated inputs change:
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-Run formatting, `flutter analyze`, and meaningful tests for the changed BLoC/repository/serialization/UI behavior. Generate localisations when ARB inputs change. Use the actual entrypoint/flavor for platform checks. Report generated-code checks, tests, builds and device/backend verification separately; do not claim unexecuted checks passed.
+Run formatting, `flutter analyze`, `dart run ngoni_lints:check`, and meaningful tests for the changed BLoC/repository/serialization/UI behavior. Generate localisations when ARB inputs change. Use the actual entrypoint/flavor for platform checks. Report generated-code checks, tests, builds and device/backend verification separately; do not claim unexecuted checks passed.
