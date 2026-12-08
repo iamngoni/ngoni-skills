@@ -14,7 +14,8 @@ These are the user's chosen rules. Apply them directly rather than inferring alt
 - **Use Freezed for immutable models, DTOs, BLoC events and states. Use json_serializable for JSON conversion.** Do not handwrite equality, copyWith or fromJson/toJson implementations. Use generated unions and generated serializers; events/states need JSON only when persisted or transmitted.
 - Organise features into `models/data`, `models/dto`, `models/repos/abs`, `models/repos/impl`, `state/<bloc_name>`, `views/pages` and `views/widgets`. Data flows `Views → BLoCs → abstract repositories → API/local adapters`.
 - Use GetIt with Injectable, constructor-injected repository interfaces, Dio for HTTP adapters, and `Future<Either<ApplicationError, T>>` for fallible repository operations. Generate registrations. Resolve dependencies at composition boundaries, not inside business handlers.
-- One public widget class per file; no underscore-prefixed widget names or widget/State members. A companion State class may share the widget's file and may itself have a private name. Private members in non-widget code remain allowed. Put `super.key` last.
+- One class per file (a StatefulWidget and its State may share one); no underscore-prefixed widget names or widget/State members. The State class may itself be private. No private top-level types, no private top-level functions/variables in view files, no underscored locals, and a single `_` for ignored parameters. Private members of BLoCs, repositories and services remain allowed. Put `super.key` last.
+- In a BLoC, the constructor comes first and fields (such as the injected repository) come last, after the handlers.
 - Prefer StatelessWidget. Use BLoCs for business state and owned controllers/ValueNotifiers for transient UI state; do not introduce `setState`. Dispose controllers, notifiers and owned subscriptions.
 - Use relative imports within `lib`, package imports across packages and from tests into app code. Group SDK, Flutter, external and relative imports. Use explicit return types, const where possible, final values and trailing commas.
 - **Never hide features.** Every action needs a visible, labelled entry point on the screen where it applies. Long-press, swipe, overflow menus and unlabeled icons may act as shortcuts, but never as the only way in. Empty states and first use show what is possible. If you add a capability, check that a new user could find it without being told.
@@ -70,9 +71,24 @@ dart_code_metrics:
   rules:
     - always-remove-listener
     - dispose-fields
+
+plugins:
+  ngoni_lints:
+    git:
+      url: git@github.com:iamngoni/ngoni_lints.git
+      ref: main
 ```
 
 The `dart_code_metrics` section requires a compatible separately configured tool; it does not become enforced merely by running `flutter analyze`. DCM rule names are kebab-case list entries (`- dispose-fields`); snake_case or `name: true` entries are silently ignored. Constructors come first in every class; the preset's `sort_constructors_first` enforces this, so keep it enabled. The BLoC-only, folder-layout, Freezed and widget rules above are also direct review requirements; this YAML alone does not enforce them. Do not add an equality-specific state lint that conflicts with Freezed.
+
+## Enforcement with ngoni_lints
+
+The [ngoni_lints](https://github.com/iamngoni/ngoni_lints) analyzer plugin enforces these rules: `one_class_per_file`, `no_private_widgets`, `no_unnecessary_private`, `no_cubit`, `bloc_folder_layout`, `bloc_fields_last`, `no_set_state`, `super_key_last`, `freezed_models`, `repository_returns_either` and `no_service_locator_in_logic`. Its findings appear in `flutter analyze` and the IDE and make the analyzer exit non-zero.
+
+- Keep the `plugins:` entry from the bundled lint configuration in every project; add it when it is missing (it requires Dart 3.10+ / Flutter 3.38+). Restart the analysis server after changing it.
+- Work is not done while `flutter analyze` reports any `ngoni_lints` finding in changed code. Fix the code; do not suppress, disable or reword around a rule. Use `// ignore: ngoni_lints/<rule>` only when the user approves a specific exception, with a comment explaining why.
+- When touching an existing file with findings, fix the findings in the code you change; do not start an unrequested whole-app cleanup.
+- If the plugin fails to load, report it rather than assuming the rules pass.
 
 ## Dependencies and verification
 

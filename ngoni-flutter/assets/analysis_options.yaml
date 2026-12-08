@@ -39,3 +39,9 @@ dart_code_metrics:
   rules:
     - always-remove-listener
     - dispose-fields
+
+plugins:
+  ngoni_lints:
+    git:
+      url: git@github.com:iamngoni/ngoni_lints.git
+      ref: main

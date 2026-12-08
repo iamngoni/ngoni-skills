@@ -168,13 +168,13 @@ Use snake_case files, PascalCase types, camelCase variables/constants/enum value
 
 Group imports in order: Dart SDK, Flutter SDK, external packages, relative project imports. Use relative imports for same-package `lib` files, package imports for external packages and test-to-app imports. Keep exports and `part` declarations consistent with the generator.
 
-Order handwritten class members: constructors, factories, static constants, final fields, mutable fields, getters/setters, public methods, private non-widget methods, overrides. Prefer final values, explicit return types, const constructors and trailing commas. Use required named parameters for mandatory inputs and put `super.key` last. Generated class order is generator-owned.
+Order handwritten class members: constructors, factories, static constants, final fields, mutable fields, getters/setters, public methods, private non-widget methods, overrides. BLoCs are the exception: constructor first, then handlers and other methods, and all fields last (`final AuthRepository repository;` at the end of the class); `ngoni_lints` enforces this with `bloc_fields_last`. Prefer final values, explicit return types, const constructors and trailing commas. Use required named parameters for mandatory inputs and put `super.key` last. Generated class order is generator-owned.
 
 Add the project header to new authored Dart files: project name, filename, creator and actual creation date, plus the project's established copyright owner/year/website. Preserve existing attribution. Fill it from the target project's identity; do not copy a different app name, owner or historical date. Generated files keep their generator's header. Document public contracts and non-obvious decisions, not obvious statements.
 
 ## Widgets, shared controls and responsiveness
 
-One public widget class per file; widget class names cannot start with an underscore. A StatefulWidget and its companion State may share a file, and the State class name may be private. All fields/getters/helpers on widgets and State companions are public. This rule does not expose repository/service/BLoC internals.
+One class per file (enforced by `ngoni_lints`); widget class names cannot start with an underscore. A StatefulWidget and its companion State may share a file, and the State class name may be private. All fields/getters/helpers on widgets and State companions are public. This rule does not expose repository/service/BLoC internals.
 
 Prefer StatelessWidget and extract meaningful sections into their own named widgets. Avoid a large collection of private build helpers. Use BLoC for business state; owned ValueNotifiers/controllers handle transient UI concerns without `setState`. Dispose controllers, notifiers, streams and listeners in the owner.
 
