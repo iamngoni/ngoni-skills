@@ -106,11 +106,11 @@ sealed class CommitmentsState with _$CommitmentsState {
 
 This compact example shows the file/generation contract. For actual loading/saving, inject the feature repository and implement handlers; a reset-only example is not a complete feature. Do not add JSON generation to transient events/states unless they need persistence or transmission.
 
-Use BlocBuilder for rendering, BlocListener for navigation/toasts, and BlocConsumer when both are needed. Provide application-wide BLoCs in `providers.dart`; scope feature BLoCs to their owning page/flow. Avoid issuing side effects from builders. Await async folds/callbacks; specify concurrency for operations that can overlap. Separate sequential handlers do not establish ordering across all event types.
+Use BlocBuilder for rendering, BlocListener for navigation/toasts, and BlocConsumer when both are needed. Provide application-wide BLoCs in `providers.dart`; scope feature BLoCs to their owning page/flow. Avoid issuing side effects from builders. Await async folds/callbacks; specify concurrency for operations that can overlap using `bloc_concurrency` transformers (`droppable()` for submissions, `restartable()` for search/refresh, `sequential()` when order matters). Separate sequential handlers do not establish ordering across all event types.
 
 ## Freezed models and json_serializable
 
-Use Freezed data classes and request DTOs with generated JSON conversion. No handwritten equality, copyWith or JSON map implementations. Implement JsonConverter only for wire types that require an explicit conversion.
+Use Freezed data classes and request DTOs with generated JSON conversion. Write the syntax the current Freezed release expects: `sealed class` for unions, `abstract class` for single-constructor data classes, and no `final` on constructor parameters. No handwritten equality, copyWith or JSON map implementations. Implement JsonConverter only for wire types that require an explicit conversion.
 
 `models/data/commitment.dart`:
 
@@ -168,7 +168,7 @@ Use snake_case files, PascalCase types, camelCase variables/constants/enum value
 
 Group imports in order: Dart SDK, Flutter SDK, external packages, relative project imports. Use relative imports for same-package `lib` files, package imports for external packages and test-to-app imports. Keep exports and `part` declarations consistent with the generator.
 
-Order handwritten class members: static constants, final fields, mutable fields, constructors, factories, getters/setters, public methods, private non-widget methods, overrides. Prefer final values, explicit return types, const constructors and trailing commas. Use required named parameters for mandatory inputs and put `super.key` last. Generated class order is generator-owned.
+Order handwritten class members: constructors, factories, static constants, final fields, mutable fields, getters/setters, public methods, private non-widget methods, overrides. Prefer final values, explicit return types, const constructors and trailing commas. Use required named parameters for mandatory inputs and put `super.key` last. Generated class order is generator-owned.
 
 Add the project header to new authored Dart files: project name, filename, creator and actual creation date, plus the project's established copyright owner/year/website. Preserve existing attribution. Fill it from the target project's identity; do not copy a different app name, owner or historical date. Generated files keep their generator's header. Document public contracts and non-obvious decisions, not obvious statements.
 
@@ -193,9 +193,9 @@ Reuse shared buttons, outlined buttons, text/password/phone/OTP fields, date/tim
 
 ## Lints and verification
 
-The complete reusable lint configuration lives inline in [SKILL.md](../SKILL.md#reusable-lint-configuration), with an identical [analysis_options.yaml](../assets/analysis_options.yaml) asset. Copy the supplied configuration, including its explicit overrides. Check that the installed Very Good Analysis package contains the named included preset. The DCM section requires its own compatible tool; do not claim those checks run just because the YAML parses.
+The complete reusable lint configuration lives inline in [SKILL.md](../SKILL.md#reusable-lint-configuration), with an identical [analysis_options.yaml](../assets/analysis_options.yaml) asset. Copy the supplied configuration, including its explicit overrides. The include deliberately follows the latest Very Good Analysis preset, so upgrades bring new rules; fix the new findings rather than pinning an older preset. The DCM section requires its own compatible tool; do not claim those checks run just because the YAML parses.
 
-The class order above places fields before constructors. If the included preset enables `sort_constructors_first`, set that rule to false as a deliberate project override so it matches the stated class order. This is separate from the preserved copy of the user's lint file.
+The class order above puts constructors first, which the preset's `sort_constructors_first` enforces; keep that rule enabled. Write DCM rules as kebab-case list entries (`- dispose-fields`); snake_case or `name: true` entries are silently ignored.
 
 Format authored changes, generate code, run `flutter analyze`, and run meaningful BLoC/repository/serialization/widget tests. Use `bloc_test` with mocked boundaries while exercising real BLoC behavior; parser tests must call production parsing rather than merely assert a stub returns itself. Test retries, failures, nullable values and important transitions. Add or update ARBs and run `flutter gen-l10n` when copy changes.
 

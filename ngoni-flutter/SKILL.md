@@ -1,6 +1,6 @@
 ---
 name: ngoni-flutter
-description: Build, extend, or review Flutter code using Ngoni's coding rules. Requires BLoC in named state subfolders, Freezed and json_serializable, injected repositories, public widget members, and the bundled lint configuration.
+description: Use for any Flutter or Dart app work — building features, screens, widgets, BLoCs, models, repositories, API integration, project setup, lint/analysis configuration, tests, refactors and code review. Applies Ngoni's Flutter rules — BLoC (never Cubit) in named state subfolders, Freezed and json_serializable, GetIt/Injectable with repository interfaces, Dio, Either-based errors, public widget members, discoverable UX and the bundled lint configuration.
 ---
 
 # Ngoni Flutter
@@ -26,13 +26,17 @@ Inspect the target's applicable instructions, SDK, pubspec and task scope before
 
 ## Reusable lint configuration
 
-The full user configuration is included here and in the matching asset. Preserve these explicit overrides. Select a compatible `very_good_analysis` package containing the included preset rather than silently substituting a different ruleset.
+The full user configuration is included here and in the matching asset. Preserve these explicit overrides. The include tracks the latest `very_good_analysis` preset on purpose, so new releases bring their improved rules; fix new findings rather than pinning an old preset or substituting a different ruleset. The excludes cover Freezed, json_serializable, Injectable (`*.config.dart`) and flutter_gen (`lib/gen/`) output.
 
 ```yaml
-include: package:very_good_analysis/analysis_options.6.0.0.yaml
+include: package:very_good_analysis/analysis_options.yaml
 
 analyzer:
-  exclude: [lib/**.freezed.dart, lib/**.g.dart]
+  exclude:
+    - lib/**.freezed.dart
+    - lib/**.g.dart
+    - lib/**.config.dart
+    - lib/gen/**
 
   errors:
     invalid_annotation_target: false
@@ -64,15 +68,17 @@ linter:
 
 dart_code_metrics:
   rules:
-    always_remove_listener: true
-    dispose_fields: true
+    - always-remove-listener
+    - dispose-fields
 ```
 
-The `dart_code_metrics` section requires a compatible separately configured tool; it does not become enforced merely by running `flutter analyze`. The BLoC-only, folder-layout, Freezed and widget rules above are also direct review requirements; this YAML alone does not enforce them. Do not add an equality-specific state lint that conflicts with Freezed.
+The `dart_code_metrics` section requires a compatible separately configured tool; it does not become enforced merely by running `flutter analyze`. DCM rule names are kebab-case list entries (`- dispose-fields`); snake_case or `name: true` entries are silently ignored. Constructors come first in every class; the preset's `sort_constructors_first` enforces this, so keep it enabled. The BLoC-only, folder-layout, Freezed and widget rules above are also direct review requirements; this YAML alone does not enforce them. Do not add an equality-specific state lint that conflicts with Freezed.
 
 ## Dependencies and verification
 
-Use compatible versions of `bloc`, `flutter_bloc`, `freezed_annotation`, `json_annotation`, `dartz`, `dio`, `get_it` and `injectable`. Development tools include `build_runner`, `freezed`, `json_serializable`, `injectable_generator`, `very_good_analysis`, `bloc_test`, `mocktail` and the Flutter test SDK. Do not replace Freezed with a handwritten or alternative model framework to avoid generation.
+Runtime packages: `bloc`, `flutter_bloc`, `bloc_concurrency` (event transformers such as `droppable`/`restartable`/`sequential`), `freezed_annotation`, `json_annotation`, `dartz`, `dio`, `get_it`, `injectable`, `flutter_localizations` and `intl` (ARB localisation), plus `relative_scale` when using `RelativeBuilder`/`sx`/`sy`. Development tools: `build_runner`, `freezed`, `json_serializable`, `injectable_generator`, `very_good_analysis`, `bloc_test`, `mocktail` and the Flutter test SDK. Set `generate: true` under `flutter:` in pubspec for localisation.
+
+Do not pin to old majors. Prefer the latest stable releases that resolve together with the project's Dart/Flutter SDK, and write the syntax those versions expect (for example, current Freezed uses `sealed class` for unions, `abstract class` for single-constructor data classes, and does not accept `final` on constructor parameters). When an upgrade changes generator or lint behaviour, follow the new behaviour and fix the resulting findings instead of holding the version back. Keep an existing project's versions unless upgrading is part of the task. Do not replace Freezed with a handwritten or alternative model framework to avoid generation.
 
 Run code generation when annotated inputs change:
 
