@@ -1,4 +1,4 @@
-# 3D story with a live walkthrough: the house standard
+# Realistic 3D, stock footage and a live walkthrough: the house standard
 
 Proven Dec 2026 on `examples/dueo-mashonisa/`. This is the expected finish unless the owner picks another look.
 
@@ -7,7 +7,8 @@ Proven Dec 2026 on `examples/dueo-mashonisa/`. This is the expected finish unles
 A cut isn't ready until all of these are true:
 
 - **Something is always moving for a reason.** The camera travels, objects act, the app is used. No still photo with a slow zoom, no swapping one screenshot for the next.
-- **The world is 3D.** A real Blender set with objects from the audience's life (a worn loan book, an enamel mug, a ballpoint pen), with the phone in the same scene.
+- **It looks real.** Photoreal 3D cut with real footage, never cartoonish (see below).
+- **The world has depth.** A Blender set with objects from the audience's life (a worn loan book, an enamel mug, a ballpoint pen), with the phone in the same scene.
 - **The pain is acted out, not described.** "Ask the tea" → tea drips and washes the number out. "Started a braai" → the page burns to a stub.
 - **The viewer could do it afterwards.** Show the whole job in the app: open, tap, type, pick, save, result. The app's automatic work (interest, totals) gets its own beat and a camera push.
 - **The proof lands as an object.** A signed PDF lifts off the phone and fills the frame.
@@ -15,13 +16,39 @@ A cut isn't ready until all of these are true:
 - **Voice, tap, camera and caption agree.** The tap happens on the word.
 - **Every word that matters is readable** on a phone, and captions never cover the control being used.
 
+## Realistic, never cartoonish
+
+The owner's rule since 22 Dec 2026, after a video whose prop had a face: too cartoonish. Mix 3D with stock.
+
+**Who does what**
+
+| Layer | Use it for |
+|---|---|
+| Stock footage | People, hands, homes, shops, streets, weather, and the emotional beat: the opening, the reaction, the ending |
+| Photoreal 3D | What stock can't show: the page burning, the exact note or slip, the object that acts, the phone with the live app |
+| Real app recording | Every product moment |
+
+- Aim for stock in about a third to half of the running time, usually 3–5 clips of 2–4 s. Open on real footage unless the 3D shot is the stronger hook.
+- **Make it one film.** Pick the stock first. Match its light direction, colour temperature, contrast and lens in Blender, then grade both together with light grain. Join shots on a matching object or movement: a real hand opens a drawer, then the 3D drawer.
+- Keep people's faces neutral and unnamed. Don't imply that they use or endorse the product. Log each clip in `licenses.md`.
+- Caption, demo note and claim rules apply to stock shots too.
+
+**Making 3D look real**
+
+- Photo-based materials (colour, bump, roughness variation) on every visible surface. Plain colour is only for small parts.
+- Real proportions, thin edges, slight wear, dust, fingerprints, and things placed slightly unevenly.
+- Muted, natural colours. Avoid saturated red, yellow and blue plastic.
+- One main light with a reason (a window, a lamp), soft shadows, shallow focus and an environment to reflect.
+- Real physics: weight, small bounces, no squash and stretch.
+- Objects show the story by what happens to them: stains, burns, piles, fading. They never have eyes, mouths or feelings.
+- Compare a still with a real photo of the same thing. If it reads as a toy, fix the material and light, or use stock instead.
+
 ## What made the best ones land
 
-- **Give the problem a body.** An inbox becomes a letterbox that bursts. A forgotten charge becomes an old phone eating money in a drawer. If the viewer could draw the problem, the script works.
+- **Give the problem a body.** An inbox becomes a letterbox that bursts. A forgotten charge becomes a dead phone found in a drawer, under a pile of debit slips. If the viewer could draw the problem, the script works.
 - **Use one mystery or one question**, asked in the first 3 s and answered with the same words at the end.
 - **Let a prop count along with the app.** Each record found drops one labelled object, and the pile adds up to the figure on screen.
 - **Leave silence before the reveal.** A rattle, a pause, then the drawer opens. The caption goes quiet too.
-- **A character needs two or three faces and one habit** (guilty, smug, sad; chewing). Swap flat face textures; no rigging.
 - **Match the voice to the genre** through the style prompt, such as a deadpan crime narrator, and write the music bed to suit.
 
 ## Script shape (45–70 s)

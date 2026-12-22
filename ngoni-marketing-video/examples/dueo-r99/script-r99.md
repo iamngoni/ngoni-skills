@@ -1,3 +1,5 @@
+> **Look rejected (22 Dec 2026):** the owner found this too cartoonish. Reuse the code, timing and script shape, not the googly-eyed phone or toy-like props.
+
 # "Who ate the R99?" · Money back · 71 s · square · 22 Dec 2026
 
 **File:** `dueo-who-ate-the-r99-square.mp4` · **Cost:** ≈ $0.015 (voice)

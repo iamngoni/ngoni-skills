@@ -1,6 +1,6 @@
 ---
 name: ngoni-marketing-video
-description: Pitch, script and render short ad videos for any app or product — a Blender 3D story scene with a live, moving walkthrough of the real app, or real people (licensed stock plus a few AI hero shots) with product highlights, an AI voiceover and an end card with the offer — on a tracked, small budget. Use when asked for marketing, promo, ad, launch, TikTok/Reels/Shorts or subscription videos, a video series, video scripts, or "more videos like the last one".
+description: Pitch, script and render short ad videos for any app or product — photoreal Blender 3D mixed with real stock footage and a live, moving walkthrough of the real app, an AI voiceover and an end card with the offer — on a tracked, small budget. Use when asked for marketing, promo, ad, launch, TikTok/Reels/Shorts or subscription videos, a video series, video scripts, or "more videos like the last one".
 ---
 
 # Ngoni Marketing Video
@@ -9,13 +9,15 @@ Make ads with a story, a moving picture and the real product in use, for cents.
 
 ## The Standard
 
-The default look is a **3D story with a live walkthrough**: a Blender set from the audience's world, the pain acted out by objects, then the real app used step by step (typing, taps, page changes) on a phone in the same scene, timed to the voice. Read [references/animated-walkthrough.md](references/animated-walkthrough.md) before scripting, and look at the contact sheets in `examples/dueo-r99/` and `examples/dueo-mashonisa/`. That is the finish to match or beat.
+The default look is a **realistic mix**: real stock footage of people and places, photoreal Blender objects that act out the pain, and the real app used step by step (typing, taps, page changes) on a phone in the scene, timed to the voice. Read [references/animated-walkthrough.md](references/animated-walkthrough.md) before scripting, and look at `examples/dueo-mashonisa/contact-sheet.jpg`. That is the 3D realism to match or beat; add stock footage around it.
+
+**Never cartoonish.** No faces or eyes on objects, no mascots, no toy-like shapes, no flat primary colours. The owner rejected the look of `examples/dueo-r99/` for this. If a frame could come from a kids' animation, redo it.
 
 Never deliver still photos with slow zooms, or screenshots swapped one for another. Owners call that static, and they're right.
 
 ## The Other Look: Real People
 
-Use this when the owner wants people on screen, or the story is about a face and not a thing:
+Use this when the whole story is about people and needs no 3D scene:
 
 > **licensed stock people + 0–1 AI hero shot per video + real product captures on a rendered device + a HyperFrames edit with highlights on exact UI elements + an AI voiceover + an end card with the offer.**
 
@@ -32,7 +34,7 @@ Every project has its own rules. Find them first; ask only for what you can't fi
    |---|---|
    | **Aspect ratio(s)** | 9:16 vertical (TikTok, Reels, Shorts native) · 1:1 square (feed and cross-platform, looks more "designed") · 4:5 (Instagram and Facebook feed) · 16:9 (YouTube, web) · several cuts from one edit (more QA per video) |
    | **Length** | 6–10 s bumper · 15–20 s · 20–30 s story · 45–70 s 3D story with a walkthrough |
-   | **Look** | 3D story with a live app walkthrough (the standard) · cinematic (real people, AI hero shots) · product-first (screens and motion graphics) · founder/UGC style · mix |
+   | **Look** | photoreal 3D plus stock footage with a live app walkthrough (the standard) · cinematic (real people, AI hero shots) · product-first (screens and motion graphics) · founder/UGC style · mix |
    | **People on screen** | stock only · stock plus AI hero shots · AI only · none |
    | **Voice** | AI voiceover (which accent and language) · on-screen text only · the owner's own recorded voice |
    | **Audience** | segments, region and language, and who should appear on screen |
@@ -60,13 +62,14 @@ Every project has its own rules. Find them first; ask only for what you can't fi
 2. **Pitch** 6–9 ideas using [references/script-template.md](references/script-template.md). Recommend a top 3 and an order, with dated or seasonal hooks first. Stop for approval, unless the owner chose go-ahead; in that case, make the top 3 within budget and report.
 3. **Script** each approved video: 5–7 voiceover lines, the hook caption, captions per beat, the screens with their highlights, the end card and a claims check.
 4. **Captures.** For the standard look, record a live walkthrough of the app yourself (see animated-walkthrough.md). For flat highlight scenes, reuse what exists. Otherwise write one consolidated capture request (screen, exact state and demo data, theme, which video) for whoever owns the devices.
-5. **Scene.** Standard look: build the Blender set and check stills before the full render. People look: use licensed stock first. Add an AI hero shot only for a moment stock can't show.
+5. **Scene.** Standard look: choose the stock clips first, then build the Blender set to match their light and colour, and check stills for realism before the full render. People look: use licensed stock first. Add an AI hero shot only for a moment stock can't show.
 6. **Voice.** Make one TTS call per video with all lines in it, split it on the silences (`scripts/vo_segments.py`), and transcribe it to check. Flag misheard words, especially names and accents.
 7. **Edit** in HyperFrames, placing highlights from boxes measured on the capture ([references/highlights.md](references/highlights.md)).
 8. **QA.**
    - `hyperframes check` passes.
    - Make a contact sheet per cut.
    - Loudness is −14 LUFS.
+   - Nothing looks cartoonish, and the stock and 3D shots look like one film.
    - Something moves in every second, and each tap lands on its word.
    - Captions don't cover the control being used.
    - Every figure and date matches across the app, documents, voice and captions.
@@ -104,7 +107,7 @@ Each paid script reads `GEMINI_API_KEY` from the environment only, never prints 
 - [references/budget.md](references/budget.md): prices, the spend-log format, caps and reserve.
 - [references/highlights.md](references/highlights.md): the screen-scene data model, highlight kinds and camera rules.
 - [references/script-template.md](references/script-template.md): pitch and script templates, plus hook patterns.
-- `examples/dueo-r99/`: the newest standard-look video, with a character and a mystery. Start from this one.
+- `examples/dueo-mashonisa/`: the benchmark for realistic 3D. Start from this look.
 - `examples/dueo-january/`: a story clock that rewinds, built on the kit.
-- `examples/dueo-mashonisa/`: the benchmark video's full source and contact sheet.
+- `examples/dueo-r99/`: reuse its code, timing and script shape only. **Don't copy its look**; the owner found it too cartoonish.
 - `examples/dueo-series/`: one real project, Dueo (a money-planning app in South Africa). It holds that project's rules, its batch builder and its tool log. Copy the structure, not the content.
