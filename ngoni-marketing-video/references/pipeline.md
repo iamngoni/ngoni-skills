@@ -1,5 +1,7 @@
 # Pipeline
 
+For the 3D look, start with [animated-walkthrough.md](animated-walkthrough.md). This page covers the shared tools and the people look.
+
 First proven on a mobile app series (Nov 2026, Apple silicon Mac, 24 GB). Model names and prices change; re-check them before each project.
 
 ## 1. People: licensed stock first
@@ -68,7 +70,7 @@ First proven on a mobile app series (Nov 2026, Apple silicon Mac, 24 GB). Model 
 
 - **Gemini free tier:** returns 429 with limit 0 for image, video and music. It needs prepaid credit, and returns 402 when the credit runs out.
 - **Imagen:** Imagen 4 was retired; Nano Banana 2.1 replaces it.
-- **Codex image generation:** the tool wasn't available in the session.
+- **Codex image generation:** unavailable in Nov, but it works since Dec 2026 through the `codex-imagegen` skill (ChatGPT plan, no API charge). Use it for prop and page textures.
 - **HeyGen generation and voices:** need a paid HyperFrames plan.
 
 See `examples/dueo-series/tool-log.md` for the full comparison.
